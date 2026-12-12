@@ -1,0 +1,18 @@
+<form method="post" class="panel form-panel" novalidate>
+  <div class="section-title"><span>01</span><div><h2>Student information</h2><p>Basic academic details</p></div></div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-6"><label class="form-label">Roll number *</label><input class="form-control" name="roll_number" required maxlength="30" value="{{ form.get('roll_number','') }}" placeholder="e.g. CSE2026002"></div>
+    <div class="col-md-6"><label class="form-label">Student name *</label><input class="form-control" name="student_name" required maxlength="100" value="{{ form.get('student_name','') }}" placeholder="Full name"></div>
+    <div class="col-md-8"><label class="form-label">Course / Branch *</label><input class="form-control" name="course" required maxlength="100" value="{{ form.get('course','') }}" placeholder="e.g. B.Tech Computer Science"></div>
+    <div class="col-md-4"><label class="form-label">Semester *</label><input class="form-control" type="number" name="semester" min="1" max="12" step="1" required value="{{ form.get('semester','') }}" placeholder="1–12"></div>
+  </div>
+  <div class="section-title"><span>02</span><div><h2>Subject-wise marks</h2><p>Enter marks out of 100 for each subject</p></div></div>
+  <div class="subject-grid">
+    {% for i in range(1,6) %}<div class="subject-row">
+      <div class="subject-index">0{{ i }}</div><div class="flex-grow-1"><label class="form-label">Subject {{ i }} name *</label><input class="form-control" name="subject{{ i }}" required maxlength="100" value="{{ form.get('subject' ~ i,'') }}" placeholder="Subject name"></div>
+      <div class="mark-input"><label class="form-label">Marks *</label><input class="form-control" type="number" name="marks{{ i }}" min="0" max="100" step="0.01" required value="{{ form.get('marks' ~ i,'') }}" placeholder="0–100"></div>
+    </div>{% endfor %}
+  </div>
+  <div class="form-note"><i class="bi bi-info-circle me-2"></i>Total, percentage, grade and pass/fail status are calculated automatically when you save.</div>
+  <div class="d-flex flex-wrap justify-content-end gap-2 mt-4"><a href="{{ url_for('index') }}" class="btn btn-light px-4">Cancel</a><button class="btn btn-primary px-4" type="submit"><i class="bi bi-check2 me-2"></i>Save student result</button></div>
+</form>

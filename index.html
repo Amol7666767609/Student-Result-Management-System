@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ResultDesk{% endblock %}
+{% block content %}
+<div class="page-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+  <div><div class="eyebrow">ADMINISTRATION / OVERVIEW</div><h1>Student dashboard</h1><p>Manage academic records and track student performance.</p></div>
+  <a href="{{ url_for('add_student') }}" class="btn btn-primary btn-lg"><i class="bi bi-plus-lg me-2"></i>Add student</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon blue"><i class="bi bi-people"></i></div><div class="stat-label">Total students</div><div class="stat-number">{{ stats.total }}</div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon green"><i class="bi bi-check2-circle"></i></div><div class="stat-label">Passed</div><div class="stat-number">{{ stats.passed }}</div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon red"><i class="bi bi-x-circle"></i></div><div class="stat-label">Failed</div><div class="stat-number">{{ stats.failed }}</div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon violet"><i class="bi bi-graph-up-arrow"></i></div><div class="stat-label">Average percentage</div><div class="stat-number">{{ "%.2f"|format(stats.average) }}<small>%</small></div></div></div>
+</div>
+<div class="panel">
+  <div class="panel-header"><div><h2>Student records</h2><p>All registered student results</p></div><a href="{{ url_for('search_result') }}" class="btn btn-outline-primary"><i class="bi bi-search me-1"></i>Find result</a></div>
+  {% if students %}
+  <div class="table-responsive"><table class="table align-middle data-table mb-0">
+    <thead><tr><th>Student</th><th>Roll number</th><th>Course</th><th>Semester</th><th>Total</th><th>Percentage</th><th>Grade</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>{% for s in students %}<tr>
+      <td><div class="student-cell"><div class="avatar">{{ s.student_name[:1]|upper }}</div><strong>{{ s.student_name }}</strong></div></td>
+      <td class="text-muted">{{ s.roll_number }}</td><td>{{ s.course }}</td><td>{{ s.semester }}</td>
+      <td>{{ "%.0f"|format(s.total) }}/500</td><td><strong>{{ "%.2f"|format(s.percentage) }}%</strong></td><td><span class="grade-pill">{{ s.grade }}</span></td>
+      <td><span class="status-pill {{ 'passed' if s.status == 'Pass' else 'failed' }}">{{ s.status }}</span></td>
+      <td><div class="d-flex justify-content-end gap-1"><a class="action-btn" title="View result" href="{{ url_for('result_card', student_id=s.id) }}"><i class="bi bi-eye"></i></a><a class="action-btn" title="Edit" href="{{ url_for('edit_student', student_id=s.id) }}"><i class="bi bi-pencil"></i></a><form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete {{ s.student_name|e }} ({{ s.roll_number|e }})? This cannot be undone.');"><button class="action-btn danger" title="Delete" type="submit"><i class="bi bi-trash"></i></button></form></div></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty-state"><i class="bi bi-journal-x"></i><h3>No student records yet</h3><p>Add a student to start managing results.</p><a href="{{ url_for('add_student') }}" class="btn btn-primary">Add first student</a></div>{% endif %}
+</div>
+{% endblock %}
